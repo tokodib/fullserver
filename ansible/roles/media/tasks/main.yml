@@ -44,4 +44,5 @@
     project_src: /opt/docker/plex
     files:
       - compose.yml
+    pull: always
     state: present

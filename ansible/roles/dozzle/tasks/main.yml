@@ -18,4 +18,5 @@
 - name: Start Compose application
   community.docker.docker_compose_v2:
     project_src: "{{ compose_dozzle_directory }}"
+    pull: always
     state: present

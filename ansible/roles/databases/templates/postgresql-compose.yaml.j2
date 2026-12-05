@@ -1,6 +1,6 @@
 services:
   postgresql:
-    image: postgres:latest
+    image: postgres:17
     container_name: postgresql
     restart: unless-stopped
 
@@ -16,7 +16,7 @@ services:
       - database-net
 
     ports:
-      - "127.0.0.1:5432:5432"
+      - "5432:5432"
 
 volumes:
   postgresql_data:

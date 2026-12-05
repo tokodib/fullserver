@@ -19,4 +19,5 @@
 - name: Start Portainer Compose application
   community.docker.docker_compose_v2:
     project_src: "{{ compose_program_directory }}"
+    pull: always
     state: present

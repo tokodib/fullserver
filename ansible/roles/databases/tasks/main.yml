@@ -21,5 +21,6 @@
 - name: Start Database Compose application
   community.docker.docker_compose_v2:
     project_src: "{{ item.compose_program_directory }}"
+    pull: always
     state: present
   loop: "{{ database_app }}"
