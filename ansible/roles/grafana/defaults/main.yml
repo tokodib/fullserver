@@ -1,0 +1,6 @@
+---
+monitoring_app:
+
+  - name: grafana
+    compose_program_directory: /opt/monitoring/grafana
+    compose_template_file: grafana-compose.yaml.j2

@@ -16,6 +16,7 @@
   roles:
     - prometheus
     - nodeexporter
+    - grafana
     - monitoring
     - heimdall
     - dozzle
