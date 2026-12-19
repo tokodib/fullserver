@@ -14,6 +14,8 @@
   become: true
 
   roles:
+    - prometheus
+    - nodeexporter
     - monitoring
     - heimdall
     - dozzle
@@ -24,7 +26,8 @@
   hosts: developer
   become: true
 
-  roles:
+  roles: 
+    - nodeexporter
     - developer
     - dozzle-agent
     - databases
@@ -34,7 +37,8 @@
   hosts: media
   become: true
 
-  roles:
+  roles: 
+    - nodeexporter
     - media
     - dozzle-agent
 

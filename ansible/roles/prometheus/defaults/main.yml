@@ -1,0 +1,10 @@
+---
+monitoring_app:
+  - name: prometheus
+    compose_program_directory: /opt/monitoring/prometheus
+    compose_template_file: prometheus-compose.yaml.j2
+    config_directory: prometheus
+    config_file: prometheus.yml.j2
+    config_file_target: /opt/monitoring/prometheus/prometheus/prometheus.yml
+#    alert_rules_file: prometheus_alert_rules.yml.j2
+#    alert_rules_target: /opt/monitoring/prometheus/prometheus/alert_rules.yml

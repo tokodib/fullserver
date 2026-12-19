@@ -1,0 +1,41 @@
+---
+- name: Create NodeExporter application directory
+  ansible.builtin.file:
+    path: "{{ item.compose_program_directory }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ monitoring_app }}"
+
+- name: Create NodeExporter Config directory
+  ansible.builtin.file:
+    path: "{{ item.compose_program_directory }}/{{ item.config_directory }}"
+    state: directory
+    mode: "0755"
+  loop: "{{ monitoring_app }}"
+  when: item.config_directory is defined
+
+- name: Deploy NodeExporter Compose file
+  ansible.builtin.template:
+    src: "{{ item.compose_template_file }}"
+    dest: "{{ item.compose_program_directory }}/compose.yaml"
+    mode: "0644"
+  loop: "{{ monitoring_app }}"
+
+#- name: Create Database Data Volume
+#  community.docker.docker_volume:
+#    name: heimdall_data
+#    state: present
+
+- name: Deploy NodeExporter config file
+  ansible.builtin.template:
+    src: "{{ item.config_file }}"
+    dest: "{{ item.config_file_target }}"
+    mode: "0644"
+  loop: "{{ monitoring_app }}"
+  when: item.config_file is defined
+
+- name: Start NodeExporter Compose application
+  community.docker.docker_compose_v2:
+    project_src: "{{ item.compose_program_directory }}"
+    state: present
+  loop: "{{ monitoring_app }}"

@@ -1,0 +1,6 @@
+---
+monitoring_app:
+
+  - name: nodeexporter
+    compose_program_directory: /opt/monitoring/nodeexporter
+    compose_template_file: nodeexporter-compose.yaml.j2

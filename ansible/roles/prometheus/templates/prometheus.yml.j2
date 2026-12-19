@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets:
+        - "localhost:9090"
+
+  - job_name: node-exporter
+    scrape_interval: 15s
+    
+    static_configs:
+      - targets: ["192.168.1.120:9100"]
+        labels:
+          server: 'media'
+
+      - targets: ["192.168.1.130:9100"]
+        labels:
+          server: 'developer'
+
+      - targets: ["192.168.1.150:9100"]
+        labels:
+          server: 'monitoring'
+
